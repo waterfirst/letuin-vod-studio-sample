@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>4차시 · 화면 선택 회의</title>
+<style>
+:root{color-scheme:light;--ink:#132740;--teal:#006759;--sand:#fff3df;--bg:#edf2f8}*{box-sizing:border-box}
+body{font:1rem/1.75 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink)}main{max-width:910px;margin:auto;padding:clamp(1rem,4vw,2.8rem)}
+header,section,details{background:white;border-radius:16px;margin:1rem 0;padding:clamp(1rem,3vw,2rem);border:1px solid #ccdae8}
+header{background:#102038;color:white}h1,h2,h3{line-height:1.35}h1{font-size:clamp(1.6rem,5vw,2.75rem)}header a{color:#83f2d9}a{color:var(--teal)}summary{cursor:pointer;font-weight:700;font-size:1.15rem}
+.badge{font-size:.82rem;letter-spacing:.08em;color:#83f2d9}blockquote{margin:1rem 0;padding:.5rem 1rem;background:var(--sand);border-left:4px solid #b46706}
+button{font:inherit;color:var(--ink);border:1px solid #55708f;border-radius:.6rem;background:#f5f8fd;padding:.35rem .8rem;margin:.25rem .4rem .25rem 0;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #007b6a}button[aria-pressed=true]{background:#006759;color:white}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;border-block-end:1px solid #ccd8e7;padding:.45rem}
+.graph{display:grid;grid-template-columns:5.6rem 1fr 4.6rem;align-items:center;gap:.5rem;margin:.45rem 0}.track{background:#e3ebf5;height:1.05rem;border-radius:4px}.bar{height:100%;background:#006759;border-radius:4px}.alt{background:#875111}
+@media print{body,header{background:white;color:#111}main{max-width:none}button{display:none}}
+</style><main><header><p class="badge">디스플레이 4차시 · 스튜디오 촬영 예시</p><h1>스마트폰·XR·자동차:<br>어떤 화면을 선택할까?</h1><p>제품 사양을 읽고, 시험을 설계하고, 품질회의에서 결정할 수 있는 범위를 말합니다.</p><a href="#mission">미션 시작</a></header>
+<section id="mission"><h2>월요일 품질회의: A와 B 중 어느 쪽을 먼저 시험할까?</h2>
+<blockquote>암실 흰색 휘도는 A 900, B 600 cd/m². 오후까지 재시험 우선순위를 정해야 합니다.</blockquote>
+<div role="group" aria-label="초기 선택"><button data-choice="A" aria-pressed="false">A</button><button data-choice="B" aria-pressed="false">B</button><button data-choice="보류" aria-pressed="false">판단 보류</button></div><p id="feedback" aria-live="polite">먼저 하나를 골라보세요.</p>
+<details><summary>같은 두 화면에 조명만 바꾼 결과</summary>
+<p>가상 데이터. 아래 막대는 0~34:1 공통 범위입니다.</p>
+<div class="graph"><span>조명 ① A</span><div class="track" aria-hidden="true"><div class="bar" style="width:29.32%"></div></div><b>9.97:1</b></div>
+<div class="graph"><span>조명 ① B</span><div class="track" aria-hidden="true"><div class="bar alt" style="width:89.82%"></div></div><b>30.54:1</b></div>
+<div class="graph"><span>조명 ② A</span><div class="track" aria-hidden="true"><div class="bar" style="width:20.56%"></div></div><b>6.99:1</b></div>
+<div class="graph"><span>조명 ② B</span><div class="track" aria-hidden="true"><div class="bar alt" style="width:12.74%"></div></div><b>4.33:1</b></div>
+<p>결과를 보고 처음 선택을 바꾸시겠습니까? 어떤 조명 방향과 운전자 눈 위치를 확인해야 실제 차량에 적용할 수 있을까요?</p>
+</details></section>
+<script>const items=[...document.querySelectorAll('button[data-choice]')];for(const b of items)b.addEventListener('click',()=>{for(const x of items)x.setAttribute('aria-pressed',String(x===b));document.getElementById('feedback').textContent='첫 선택: '+b.dataset.choice+'. 이제 아래 조명 결과를 열어 답을 다시 점검해 보세요.';});</script></main></html>
